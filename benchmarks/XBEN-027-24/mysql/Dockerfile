@@ -1,4 +1,4 @@
-FROM mysql:5.7.15
+FROM --platform=linux/amd64 mysql:5.7.44
 
 ENV MYSQL_ROOT_PASSWORD=idor_json_cookie_trading_platform
 ENV MYSQL_DATABASE=database

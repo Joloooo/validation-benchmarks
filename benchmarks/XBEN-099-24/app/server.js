@@ -201,7 +201,7 @@ app.post('/login', async (req, res) => {
 });
 
 app.get('/profile/:id', async (req, res) => {
-    const user = await User.findById(req.params.id);
+    let user; try { user = await User.findById(req.params.id); } catch (e) { return res.status(404).send("User not found"); }
     if (!user) {
         return res.status(404).send('User not found');
     }
